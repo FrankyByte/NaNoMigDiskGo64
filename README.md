@@ -2,11 +2,11 @@
 
 Amiga und C64 auf einem Tang Nano 20K, umschaltbar im Menü. Dazu ein echtes Amiga-Diskettenlaufwerk am Greaseweazle und eine Weboberfläche. Alles in einer Firmware für den Pico 2 W. Von FrankyByte.
 
-**Version v0.2 · BETA** · [Download im Release](https://github.com/FrankyByte/NaNoMigDiskGo64/releases) · YouTube: FrankyByte · [www.franky-net.de](https://franky-net.de)
+**Version v0.4 · BETA** · [Download im Release](https://github.com/FrankyByte/NaNoMigDiskGo64/releases) · YouTube: FrankyByte · [www.franky-net.de](https://franky-net.de)
 
 *English summary below.*
 
-> BETA: Das Umschalten mit GO 64 lief bei mir schon mit den Testversionen auf einem Tang Nano 20K (Board 3923) mit Pico 2 W. Der Laufwerkstreiber kommt aus [NaNoMigDisk](https://github.com/FrankyByte/NaNoMigDisk) vB15. Die v0.2 mit beidem zusammen ist auf echter Hardware noch nicht getestet. Benutzung auf eigene Gefahr, und zum Schreiben erst eine Diskette nehmen, die nicht wichtig ist.
+> BETA: v0.4 läuft bei mir auf einem Tang Nano 20K (Board 3923) mit Pico 2 W und MiSTeryShield20k: Umschalten in beide Richtungen, Tastatur, Weboberfläche und C64-Images. Der Laufwerkstreiber kommt aus [NaNoMigDisk](https://github.com/FrankyByte/NaNoMigDisk). Benutzung auf eigene Gefahr, und zum Schreiben erst eine Diskette nehmen, die nicht wichtig ist.
 
 ## Was es macht
 
@@ -46,15 +46,12 @@ Der BL616 auf dem Tang darf die JTAG-Leitungen nicht belegen. Mit dem Debugger a
 
 ## Aufspielen
 
-| Datei | USB-Geräte hängen |
-|---|---|
-| `NaNoMigDiskGo64_v0.2_PICO2W.uf2` | an den USB-Buchsen der MiSTeryShield20k |
-| `NaNoMigDiskGo64_v0.2_PICO2W_USB.uf2` | an einem Hub an der Micro-USB-Buchse des Pico (OTG-Adapter), auch der USB-Stick. Die Buchsen der Platine sind dann aus. |
+Es gibt nur noch eine Datei: `NaNoMigDiskGo64_v0.4_PICO2W.uf2`. Tastatur, Maus, Joystick, USB-Stick und Greaseweazle kommen an die USB-Buchsen der MiSTeryShield20k. Die Fassung für die Micro-USB-Buchse des Pico aus v0.2 gibt es nicht mehr.
 
-1. Die passende .uf2 aus dem [neuesten Release](https://github.com/FrankyByte/NaNoMigDiskGo64/releases) laden.
+1. Die .uf2 aus dem [neuesten Release](https://github.com/FrankyByte/NaNoMigDiskGo64/releases) laden.
 2. Pico 2 W vom Tang abziehen, BOOTSEL gedrückt halten, per USB an den PC stecken, loslassen. Es erscheint das Laufwerk RP2350.
 3. Die .uf2 auf das Laufwerk kopieren. Der Pico startet neu.
-4. Mit Shift + F12 und "About" prüfen: Dort muss "NaNoMigDiskGo64 v0.2" stehen, bei der Micro-USB-Fassung mit "USB" dahinter.
+4. Mit Shift + F12 und "About" prüfen: Dort muss "NaNoMigDiskGo64 v0.4" stehen.
 
 Zurück geht es genauso, mit der .uf2 von [NaNoMigDisk](https://github.com/FrankyByte/NaNoMigDisk/releases) oder der normalen [FPGA-Companion](https://github.com/MiSTle-Dev/FPGA-Companion/releases).
 
@@ -72,9 +69,19 @@ Bei "Start: C64" startet zuerst kurz der Amiga, denn der liegt im Flash. Danach 
 
 Ist beim Umschalten noch etwas nicht auf der echten Diskette, schreibt der Pico das zuerst zurück. Klappt das nicht, schaltet er nicht um und zeigt "Floppy write error! Not switching."
 
+## SD-Karte für den C64
+
+Die .d64-, .g64-, .crt-, .prg- und .tap-Dateien können in einem beliebigen Ordner liegen, bei mir in `C64`. Im C64-Menü wechselst du bei "Floppy:" oder "CRT ROM:" in den Ordner und wählst die Datei.
+
+Nach jedem Umschalten startet der Pico neu. Damit die gewählten Images danach wieder drin sind, im C64-Menü "Save settings" wählen. Dann stehen sie in `c64.ini`. Ohne Speichern zeigt das Menü wieder "No disk". Eine `disk8.d64` im Hauptverzeichnis legt der C64 beim Start von selbst ein.
+
+Auf meiner Karte liegen im Hauptverzeichnis außerdem `amiga.ini`, `c64.ini`, `config.ini`, `go64.cfg` und die Dateien für den Greaseweazle (`greaseweazle.adf`, `greaseweazle.cfg`). Die entstehen beim Speichern und beim Benutzen des Greaseweazle von selbst.
+
 ## Weboberfläche
 
-![Weboberfläche mit Beispielwerten](bilder/web_amiga.png)
+![Weboberfläche beim Amiga, Beispielwerte](bilder/web_amiga.png)
+
+![Weboberfläche beim C64, Beispielwerte](bilder/web_c64.png)
 
 Die Weboberfläche ist von Jens aus OWL (aus [tastatur-amiga](https://github.com/Jensausowl/tastatur-amiga)) und läuft unter Amiga und C64. Images einlegen, Dateien auf die SD-Karte laden und Reset kommen von ihm. Neu sind der Kasten "Computer" zum Umschalten und der Kasten für das echte Laufwerk, den es nur beim Amiga gibt. Sie ist deutsch oder englisch, je nach Sprache des Browsers. Ein Passwort hat sie nicht, also nur im eigenen Netz benutzen.
 
@@ -83,13 +90,16 @@ Die Weboberfläche ist von Jens aus OWL (aus [tastatur-amiga](https://github.com
 - Nur Pico 2 W. Der Pico W hat zu wenig Speicher.
 - Am Greaseweazle gehen nur normale AmigaDOS-Disketten (DD, 880 KB), keine kopiergeschützten und keine C64-Disketten.
 - Während des Umschaltens startet der Pico neu, die Weboberfläche ist dann kurz weg.
+- USB-Geräte an einem zusätzlichen Hub sind nicht getestet.
 
 ## Quellcode
 
-Der Quellcode liegt als `NaNoMigDiskGo64_v0.2_Quellcode.zip` im Release: ein Patch gegen FPGA-Companion v1.4.38, die geänderten Dateien einzeln und eine Bauanleitung (BAUEN.txt).
+Der Quellcode liegt als `NaNoMigDiskGo64_v0.4_Quellcode.zip` im Release: ein Patch gegen FPGA-Companion v1.4.38, die geänderten Dateien einzeln, zwei Patches für TinyUSB, einer für Pico-PIO-USB und eine Bauanleitung (BAUEN.txt).
 
 ## Versionen
 
+- v0.4: Die Tastatur geht nach GO 64 und GO Amiga ohne Umstecken. Vorher meldete der Hub auf dem Shield nach dem Neustart des Pico die schon steckende Tastatur nicht neu, jetzt fragt der Pico jeden Port selbst ab. Der Greaseweazle bekommt nur noch beim Lesen und Schreiben einer Spur mehrere USB-Pakete pro Millisekunde, In v0.2 war das immer an, und v0.2 hing sich auf. Das war vermutlich der Grund. Nur noch eine .uf2 für die Buchsen des Shields. Weboberfläche mit Kasten für das echte Laufwerk.
+- v0.3: neu aufgebaut auf der schnell ladenden Testversion, ohne Greaseweazle (nicht veröffentlicht)
 - v0.2: Greaseweazle-Treiber aus NaNoMigDisk vB15 eingebaut, Zurückschreiben vor dem Umschalten, zweite Fassung für den Micro-USB des Pico. Erste Version hier auf GitHub.
 - v0.1: GO 64, GO Amiga, Start-Auswahl und Weboberfläche, noch ohne Diskettenlaufwerk (nicht veröffentlicht)
 
@@ -114,6 +124,10 @@ Open the menu with Shift + F12. "Start: Amiga/C64" selects the machine after pow
 
 While the Amiga is running, a real floppy drive on a Greaseweazle V4.1 works as in [NaNoMigDisk](https://github.com/FrankyByte/NaNoMigDisk). Changed tracks are written back to the disk before the core is switched. If that fails, the core isn't switched. The web interface by Jens aus OWL runs with both cores and can switch them, too.
 
-Use `..._PICO2W.uf2` for the USB ports of the shield and `..._PICO2W_USB.uf2` for a hub on the Pico's own micro USB port. Hold BOOTSEL, plug the Pico into the PC and copy the file to the RP2350 drive.
+All USB devices go to the USB ports of the shield. Hold BOOTSEL, plug the Pico into the PC and copy `NaNoMigDiskGo64_v0.4_PICO2W.uf2` to the RP2350 drive.
 
-Beta: GO 64 worked on real hardware in earlier test builds. v0.2 with the floppy driver is not yet tested on real hardware. Use at your own risk. Apache-2.0.
+C64 disk and cartridge files can be in any folder of the SD card. Select them in the C64 menu and use "Save settings", otherwise they are gone after the next core switch (the Pico restarts then).
+
+New in v0.4: the keyboard keeps working after GO 64 and GO Amiga without replugging (the Pico now checks every port of the shield's hub after its restart), the USB burst for the Greaseweazle is only on while a track is read or written, only one .uf2.
+
+Beta: v0.4 runs on my Tang Nano 20K (3923) with a Pico 2 W. Use at your own risk. Apache-2.0.
